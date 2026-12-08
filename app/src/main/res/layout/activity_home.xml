@@ -94,15 +94,20 @@
             android:baselineAligned="false"
             android:orientation="horizontal">
 
-            <!-- Clock & date: floats on the wallpaper, no panel -->
+            <!-- Clock & date float on the wallpaper; phone-projection buttons below. -->
             <LinearLayout
                 android:layout_width="0dp"
-                android:paddingStart="8dp"
-                android:paddingEnd="8dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1"
-                android:gravity="center_vertical"
-                android:orientation="vertical">
+                android:orientation="vertical"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp"
+                android:paddingBottom="@dimen/panel_padding">
+
+                <Space
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:layout_weight="1" />
 
                 <TextView
                     android:id="@+id/greeting"
@@ -139,6 +144,29 @@
                     android:format12Hour="EEEE, d MMMM"
                     android:format24Hour="EEEE, d MMMM"
                     android:textColor="@color/fr_silver" />
+
+                <Space
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:layout_weight="1" />
+
+                <!-- Opens the head unit's phone-link app (ZLink, AutoKit, ...). -->
+                <TextView
+                    android:id="@+id/carPlay"
+                    style="@style/FrButton"
+                    android:layout_width="match_parent"
+                    android:layout_marginBottom="@dimen/panel_gap"
+                    android:background="@drawable/bg_glass_touch"
+                    android:drawableStart="@drawable/ic_phonelink"
+                    android:text="@string/projection_carplay" />
+
+                <TextView
+                    android:id="@+id/androidAuto"
+                    style="@style/FrButton"
+                    android:layout_width="match_parent"
+                    android:background="@drawable/bg_glass_touch"
+                    android:drawableStart="@drawable/ic_phonelink"
+                    android:text="@string/projection_android_auto" />
             </LinearLayout>
 
             <Space

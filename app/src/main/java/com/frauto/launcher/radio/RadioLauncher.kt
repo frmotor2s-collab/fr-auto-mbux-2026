@@ -2,10 +2,9 @@ package com.frauto.launcher.radio
 
 import android.content.Context
 import android.content.Intent
-import android.content.pm.PackageManager
-import android.os.Build
 import android.widget.Toast
 import com.frauto.launcher.R
+import com.frauto.launcher.util.AppFinder
 import com.frauto.launcher.util.launchSafely
 
 /**
@@ -44,25 +43,8 @@ object RadioLauncher {
         context.launchSafely(intent)
     }
 
-    fun findRadioIntent(context: Context): Intent? {
-        val pm = context.packageManager
-        KNOWN_PACKAGES.firstNotNullOfOrNull { pm.getLaunchIntentForPackage(it) }?.let { return it }
-
-        val launcher = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
-        val apps = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            pm.queryIntentActivities(launcher, PackageManager.ResolveInfoFlags.of(0))
-        } else {
-            @Suppress("DEPRECATION")
-            pm.queryIntentActivities(launcher, 0)
-        }
-        val match = apps
-            .filter { it.activityInfo.packageName != context.packageName }
-            .firstOrNull { isRadioName(it.loadLabel(pm).toString()) }
-            ?: return null
-        return Intent(launcher)
-            .setClassName(match.activityInfo.packageName, match.activityInfo.name)
-            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED)
-    }
+    fun findRadioIntent(context: Context): Intent? =
+        AppFinder.find(context, KNOWN_PACKAGES, listOf(NAME_PATTERN))
 
     /** Pure name check, unit tested. */
     fun isRadioName(label: String): Boolean = NAME_PATTERN.containsMatchIn(label)

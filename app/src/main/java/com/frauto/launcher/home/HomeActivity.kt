@@ -19,6 +19,7 @@ import com.frauto.launcher.music.MediaControls
 import com.frauto.launcher.music.MusicActivity
 import com.frauto.launcher.navigation.NavigationActivity
 import com.frauto.launcher.navigation.NavigationShortcuts
+import com.frauto.launcher.projection.PhoneProjection
 import com.frauto.launcher.radio.RadioLauncher
 import com.frauto.launcher.settings.SettingsShortcutsActivity
 import com.frauto.launcher.theme.ThemeManager
@@ -62,6 +63,9 @@ class HomeActivity : AppCompatActivity() {
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() = Unit
         })
+
+        binding.carPlay.setOnClickListener { PhoneProjection.open(this, PhoneProjection.Kind.CARPLAY) }
+        binding.androidAuto.setOnClickListener { PhoneProjection.open(this, PhoneProjection.Kind.ANDROID_AUTO) }
 
         binding.openMaps.setOnClickListener { NavigationShortcuts.openMaps(this) }
         NavigationShortcuts.bind(binding.navQuick, this)

@@ -41,6 +41,9 @@
     <string name="apps_title">Applications</string>
     <string name="apps_search_hint">Search apps</string>
     <string name="apps_search_clear">Clear search</string>
+    <string name="projection_carplay">Apple CarPlay</string>
+    <string name="projection_android_auto">Android Auto</string>
+    <string name="projection_not_found">No phone-link app found. Install your head unit\'s CarPlay / Android Auto app (e.g. ZLink or AutoKit).</string>
     <string name="radio_not_found">No radio app found on this head unit</string>
     <string name="apps_loading">Loading apps…</string>
     <string name="apps_empty">No apps found</string>

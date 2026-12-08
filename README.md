@@ -21,6 +21,7 @@ root, and requests no runtime permissions. Uninstall it, or pick another launche
 |---|---|
 | Home dashboard | Brand bar, clock + date floating on the wallpaper, glass navigation and media panels, 7-button glass dock |
 | Wallpaper | Built-in FR AUTO artwork, your own image (Settings → Choose image, no storage permission), or none. A dark fade (stronger at night) keeps everything readable; large photos are downscaled to save memory |
+| Apple CarPlay / Android Auto | Two home-screen buttons that open the head unit's phone-link app (ZLink, AutoKit/Carlinkit, TLink, EasyConnection, …). CarPlay and Android Auto are licensed only to car/head-unit makers, so the launcher opens that app rather than providing them itself; no Apple or Google logos are used |
 | Radio | Dock button opens the head unit's FM/AM radio app: tries common head-unit radio packages, then any app named like "Radio"/"FM"/"Tuner" |
 | App launcher | Grid of all launchable apps with modern icons (every icon in one squircle shape: adaptive icons full-bleed, legacy icons on a graphite tile, soft highlight); pill search bar with modern magnifier icon and clear button; long-press opens app info |
 | Clock & date | `TextClock` views (follow the system 12/24h setting), time-of-day greeting |
@@ -58,10 +59,11 @@ app/src/main/
 │   ├── settings/                  SettingsShortcutsActivity (system shortcuts + theme picker)
 │   ├── navigation/                NavigationActivity, NavigationShortcuts (geo: intents)
 │   ├── music/                     MusicActivity, MediaControls (media keys)
+│   ├── projection/                PhoneProjection (CarPlay / Android Auto buttons)
 │   ├── radio/                     RadioLauncher (finds the head unit's radio app)
 │   ├── wallpaper/                 WallpaperStore, WallpaperLoader (custom image decoding)
 │   ├── theme/                     ThemeMode, ThemeManager, DayNightSchedule
-│   └── util/                      launchSafely(), shared screen header
+│   └── util/                      launchSafely(), AppFinder, shared screen header
 └── res/
     ├── values/colors.xml          DAY palette   (graphite, bright gold/silver)
     ├── values-night/colors.xml    NIGHT palette (pure black, dimmed gold/silver)
