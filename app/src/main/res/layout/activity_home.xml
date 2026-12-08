@@ -1,0 +1,358 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Home dashboard, landscape 7-inch (≈1024x600dp).
+  [ brand bar ........................................ date · time ]
+  [ clock panel ][ navigation panel (featured) ][ media panel     ]
+  [ dock: Home · Navigation · Music · Apps · Settings · Day/Night ]
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fr_background"
+    android:orientation="vertical"
+    android:padding="@dimen/screen_padding">
+
+    <!-- Brand bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            style="@style/FrText.Title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-medium"
+            android:letterSpacing="0.3"
+            android:text="@string/brand"
+            android:textColor="@color/fr_gold"
+            android:textSize="20sp" />
+
+        <TextView
+            style="@style/FrText.Caption"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:text="@string/brand_tagline"
+            android:textColor="@color/fr_silver_dim" />
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:id="@+id/themeModeLabel"
+            style="@style/FrText.Caption"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="20dp" />
+
+        <TextClock
+            style="@style/FrText.Body"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:format12Hour="EEE d MMM   h:mm a"
+            android:format24Hour="EEE d MMM   HH:mm"
+            android:textColor="@color/fr_silver" />
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginTop="6dp"
+        android:layout_marginBottom="@dimen/panel_gap"
+        android:background="@drawable/gold_divider" />
+
+    <!-- Main panels -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:baselineAligned="false"
+        android:orientation="horizontal">
+
+        <!-- Clock & date -->
+        <LinearLayout
+            style="@style/FrPanel"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center_vertical"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/greeting"
+                style="@style/FrText.Caption"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/fr_gold" />
+
+            <TextClock
+                android:id="@+id/clock"
+                style="@style/FrText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-thin"
+                android:format12Hour="h:mm"
+                android:format24Hour="HH:mm"
+                android:includeFontPadding="false"
+                android:textSize="@dimen/text_clock_large" />
+
+            <TextClock
+                android:id="@+id/date"
+                style="@style/FrText.Body"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:format12Hour="EEEE, d MMMM yyyy"
+                android:format24Hour="EEEE, d MMMM yyyy"
+                android:textColor="@color/fr_silver" />
+        </LinearLayout>
+
+        <Space
+            android:layout_width="@dimen/panel_gap"
+            android:layout_height="0dp" />
+
+        <!-- Navigation (featured) -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1.25"
+            android:background="@drawable/bg_panel_accent"
+            android:orientation="vertical"
+            android:padding="@dimen/panel_padding">
+
+            <TextView
+                style="@style/FrText.Caption"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/nav_title"
+                android:textColor="@color/fr_gold" />
+
+            <TextView
+                style="@style/FrText.Body"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/nav_subtitle" />
+
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <TextView
+                android:id="@+id/openMaps"
+                style="@style/FrButton"
+                android:layout_width="match_parent"
+                android:layout_marginBottom="@dimen/panel_gap"
+                android:drawableStart="@drawable/ic_navigation"
+                android:text="@string/nav_open_maps"
+                android:textColor="@color/fr_gold"
+                android:textSize="@dimen/text_body" />
+
+            <include
+                android:id="@+id/navQuick"
+                layout="@layout/layout_nav_quick" />
+        </LinearLayout>
+
+        <Space
+            android:layout_width="@dimen/panel_gap"
+            android:layout_height="0dp" />
+
+        <!-- Media (placeholder) -->
+        <LinearLayout
+            style="@style/FrPanel"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/FrText.Caption"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/music_title"
+                android:textColor="@color/fr_gold" />
+
+            <LinearLayout
+                android:id="@+id/musicInfo"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:background="?attr/selectableItemBackground"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:background="@drawable/bg_button"
+                    android:importantForAccessibility="no"
+                    android:padding="12dp"
+                    android:src="@drawable/ic_music"
+                    app:tint="@color/fr_gold" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="14dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/FrText.Body"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:maxLines="1"
+                        android:ellipsize="end"
+                        android:text="@string/music_no_media" />
+
+                    <TextView
+                        style="@style/FrText"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/music_hint"
+                        android:textColor="@color/fr_text_secondary"
+                        android:textSize="@dimen/text_caption" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <include
+                android:id="@+id/musicControls"
+                layout="@layout/layout_music_controls" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Dock -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/dock_height"
+        android:layout_marginTop="@dimen/panel_gap"
+        android:background="@drawable/bg_dock"
+        android:orientation="horizontal"
+        android:padding="6dp">
+
+        <LinearLayout
+            android:id="@+id/dockHome"
+            style="@style/FrDockButton"
+            android:contentDescription="@string/dock_home">
+
+            <ImageView
+                android:layout_width="@dimen/dock_icon"
+                android:layout_height="@dimen/dock_icon"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_home"
+                app:tint="@color/fr_gold" />
+
+            <TextView
+                style="@style/FrText.Caption"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="@string/dock_home" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/dockNavigation"
+            style="@style/FrDockButton"
+            android:contentDescription="@string/dock_navigation">
+
+            <ImageView
+                android:layout_width="@dimen/dock_icon"
+                android:layout_height="@dimen/dock_icon"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_navigation"
+                app:tint="@color/fr_silver" />
+
+            <TextView
+                style="@style/FrText.Caption"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="@string/dock_navigation" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/dockMusic"
+            style="@style/FrDockButton"
+            android:contentDescription="@string/dock_music">
+
+            <ImageView
+                android:layout_width="@dimen/dock_icon"
+                android:layout_height="@dimen/dock_icon"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_music"
+                app:tint="@color/fr_silver" />
+
+            <TextView
+                style="@style/FrText.Caption"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="@string/dock_music" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/dockApps"
+            style="@style/FrDockButton"
+            android:contentDescription="@string/dock_apps">
+
+            <ImageView
+                android:layout_width="@dimen/dock_icon"
+                android:layout_height="@dimen/dock_icon"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_apps"
+                app:tint="@color/fr_silver" />
+
+            <TextView
+                style="@style/FrText.Caption"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="@string/dock_apps" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/dockSettings"
+            style="@style/FrDockButton"
+            android:contentDescription="@string/dock_settings">
+
+            <ImageView
+                android:layout_width="@dimen/dock_icon"
+                android:layout_height="@dimen/dock_icon"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_settings"
+                app:tint="@color/fr_silver" />
+
+            <TextView
+                style="@style/FrText.Caption"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="@string/dock_settings" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/dockTheme"
+            style="@style/FrDockButton"
+            android:contentDescription="@string/dock_theme">
+
+            <ImageView
+                android:layout_width="@dimen/dock_icon"
+                android:layout_height="@dimen/dock_icon"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_theme"
+                app:tint="@color/fr_silver" />
+
+            <TextView
+                style="@style/FrText.Caption"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="@string/dock_theme" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

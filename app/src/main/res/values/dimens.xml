@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sized for 7-inch landscape head units (typically 1024x600 @ ~160dpi). -->
+<resources>
+    <dimen name="screen_padding">16dp</dimen>
+    <dimen name="panel_gap">12dp</dimen>
+    <dimen name="panel_radius">18dp</dimen>
+    <dimen name="panel_padding">18dp</dimen>
+
+    <dimen name="touch_min">72dp</dimen>
+    <dimen name="dock_height">88dp</dimen>
+    <dimen name="dock_icon">34dp</dimen>
+    <dimen name="tile_icon">40dp</dimen>
+    <dimen name="app_icon">64dp</dimen>
+
+    <dimen name="text_clock_large">88sp</dimen>
+    <dimen name="text_title">26sp</dimen>
+    <dimen name="text_body">20sp</dimen>
+    <dimen name="text_label">16sp</dimen>
+    <dimen name="text_caption">14sp</dimen>
+</resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NIGHT palette: pure black, dimmed champagne gold and silver to reduce glare. -->
+<resources>
+    <color name="fr_background">#FF000000</color>
+    <color name="fr_surface">#FF0C0C0E</color>
+    <color name="fr_surface_raised">#FF15161A</color>
+    <color name="fr_stroke">#FF2C2E33</color>
+
+    <color name="fr_gold">#FFC9A86A</color>
+    <color name="fr_gold_dim">#FF8E7650</color>
+    <color name="fr_silver">#FFB4B8BE</color>
+    <color name="fr_silver_dim">#FF6F737A</color>
+
+    <color name="fr_text_primary">#FFE8E8EA</color>
+    <color name="fr_text_secondary">#FF8D9198</color>
+    <color name="fr_ripple">#26C9A86A</color>
+</resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- DAY palette: graphite surfaces, brighter text and accents for daylight readability. -->
+<resources>
+    <color name="fr_background">#FF16171A</color>
+    <color name="fr_surface">#FF22242A</color>
+    <color name="fr_surface_raised">#FF2D3038</color>
+    <color name="fr_stroke">#FF4A4E57</color>
+
+    <color name="fr_gold">#FFE2C48E</color>
+    <color name="fr_gold_dim">#FFB89C6A</color>
+    <color name="fr_silver">#FFD9DDE2</color>
+    <color name="fr_silver_dim">#FF9EA3AB</color>
+
+    <color name="fr_text_primary">#FFFFFFFF</color>
+    <color name="fr_text_secondary">#FFC4C8CE</color>
+    <color name="fr_ripple">#33E2C48E</color>
+</resources>

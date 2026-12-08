@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- DayNight base: colours switch automatically between values/ and values-night/. -->
+    <style name="Theme.FrAuto" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/fr_gold</item>
+        <item name="colorPrimaryDark">@color/fr_background</item>
+        <item name="colorAccent">@color/fr_gold</item>
+        <item name="colorControlNormal">@color/fr_silver_dim</item>
+        <item name="colorControlActivated">@color/fr_gold</item>
+        <item name="colorControlHighlight">@color/fr_ripple</item>
+        <item name="android:colorBackground">@color/fr_background</item>
+        <item name="android:windowBackground">@color/fr_background</item>
+        <item name="android:textColorPrimary">@color/fr_text_primary</item>
+        <item name="android:textColorSecondary">@color/fr_text_secondary</item>
+        <item name="android:statusBarColor">@color/fr_background</item>
+        <item name="android:navigationBarColor">@color/fr_background</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <style name="Theme.FrAuto.Fullscreen">
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+        <item name="android:windowShowWallpaper">false</item>
+    </style>
+</resources>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shared header for secondary screens: large back button + title. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+
+    <TextView
+        android:id="@+id/back"
+        style="@style/FrButton"
+        android:layout_width="wrap_content"
+        android:minWidth="140dp"
+        android:drawableStart="@drawable/ic_back"
+        android:text="@string/back" />
+
+    <TextView
+        android:id="@+id/title"
+        style="@style/FrText.Title"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:layout_weight="1" />
+
+    <TextClock
+        style="@style/FrText.Body"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:format12Hour="h:mm a"
+        android:format24Hour="HH:mm"
+        android:textColor="@color/fr_gold" />
+</LinearLayout>
