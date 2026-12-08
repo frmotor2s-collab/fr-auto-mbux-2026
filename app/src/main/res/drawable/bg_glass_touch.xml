@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Glass button: translucent surface with touch ripple, for buttons placed on the wallpaper. -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="@color/fr_ripple">
+    <item android:drawable="@drawable/bg_glass_button" />
+</ripple>

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Built-in FR AUTO wallpaper (original artwork): deep graphite base, a warm champagne
+  glow top-right, a cool silver glow bottom-left, and soft light trails like a night road.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="1024dp"
+    android:height="600dp"
+    android:viewportWidth="1024"
+    android:viewportHeight="600">
+
+    <path android:pathData="M0,0h1024v600h-1024z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="0" android:startY="0"
+                android:endX="1024" android:endY="600"
+                android:startColor="#FF0A0B0E"
+                android:centerColor="#FF15171C"
+                android:endColor="#FF0C0D10" />
+        </aapt:attr>
+    </path>
+
+    <!-- Champagne glow -->
+    <path android:pathData="M0,0h1024v600h-1024z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="840" android:centerY="70"
+                android:gradientRadius="560">
+                <item android:offset="0" android:color="#A6C9A86A" />
+                <item android:offset="0.45" android:color="#3DC9A86A" />
+                <item android:offset="1" android:color="#00C9A86A" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Silver glow -->
+    <path android:pathData="M0,0h1024v600h-1024z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="120" android:centerY="600"
+                android:gradientRadius="520">
+                <item android:offset="0" android:color="#6B98A2B0" />
+                <item android:offset="0.5" android:color="#2498A2B0" />
+                <item android:offset="1" android:color="#0098A2B0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Light trails -->
+    <path
+        android:pathData="M-40,500 C240,380 520,540 1064,300"
+        android:strokeWidth="2.5"
+        android:strokeColor="#8CE2C48E"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M-40,540 C300,430 600,580 1064,350"
+        android:strokeWidth="1.6"
+        android:strokeColor="#59D9DDE2"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M-40,455 C220,345 560,490 1064,250"
+        android:strokeWidth="1.2"
+        android:strokeColor="#4DE2C48E"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M-40,585 C330,480 650,610 1064,410"
+        android:strokeWidth="1"
+        android:strokeColor="#38D9DDE2"
+        android:strokeLineCap="round" />
+</vector>

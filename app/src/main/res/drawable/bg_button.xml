@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="@color/fr_ripple">
+    <item>
+        <selector>
+            <!-- Selected (e.g. active theme mode): champagne-gold outline. -->
+            <item android:state_selected="true">
+                <shape android:shape="rectangle">
+                    <solid android:color="@color/fr_surface_raised" />
+                    <corners android:radius="14dp" />
+                    <stroke android:width="2dp" android:color="@color/fr_gold" />
+                </shape>
+            </item>
+            <item>
+                <shape android:shape="rectangle">
+                    <solid android:color="@color/fr_surface_raised" />
+                    <corners android:radius="14dp" />
+                    <stroke android:width="1dp" android:color="@color/fr_stroke" />
+                </shape>
+            </item>
+        </selector>
+    </item>
+</ripple>

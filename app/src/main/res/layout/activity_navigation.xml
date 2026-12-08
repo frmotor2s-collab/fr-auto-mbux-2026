@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fr_background"
+    android:orientation="vertical"
+    android:padding="@dimen/screen_padding">
+
+    <include
+        android:id="@+id/header"
+        layout="@layout/layout_screen_header" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="@dimen/panel_gap"
+        android:layout_weight="1"
+        android:background="@drawable/bg_panel_accent"
+        android:gravity="center_vertical"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:id="@+id/openMaps"
+            style="@style/FrButton"
+            android:layout_width="match_parent"
+            android:layout_height="96dp"
+            android:drawableStart="@drawable/ic_navigation"
+            android:text="@string/nav_open_maps"
+            android:textColor="@color/fr_gold"
+            android:textSize="@dimen/text_title" />
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="24dp" />
+
+        <include
+            android:id="@+id/navQuick"
+            layout="@layout/layout_nav_quick" />
+
+        <TextView
+            android:id="@+id/hotel"
+            style="@style/FrButton"
+            android:layout_width="match_parent"
+            android:layout_marginTop="@dimen/panel_gap"
+            android:drawableStart="@drawable/ic_place"
+            android:text="@string/nav_hotel" />
+    </LinearLayout>
+</LinearLayout>

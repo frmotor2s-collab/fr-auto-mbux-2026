@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- DAY palette: graphite surfaces, brighter text and accents for daylight readability. -->
+<resources>
+    <color name="fr_background">#FF23262C</color>
+    <color name="fr_surface">#FF30343B</color>
+    <color name="fr_surface_raised">#FF3E434B</color>
+    <color name="fr_stroke">#FF5E646E</color>
+
+    <color name="fr_gold">#FFE2C48E</color>
+    <color name="fr_gold_dim">#FFB89C6A</color>
+    <color name="fr_silver">#FFD9DDE2</color>
+    <color name="fr_silver_dim">#FF9EA3AB</color>
+
+    <color name="fr_text_primary">#FFFFFFFF</color>
+    <color name="fr_text_secondary">#FFC4C8CE</color>
+    <color name="fr_ripple">#33E2C48E</color>
+
+    <!-- Wallpaper fade + glass panels (day: lighter fade) -->
+    <color name="fr_fade_edge">#B3101216</color>
+    <color name="fr_fade_mid">#59101216</color>
+    <color name="fr_fade_bottom">#D9101216</color>
+    <color name="fr_glass_top">#B33E434B</color>
+    <color name="fr_glass_bottom">#A62A2E35</color>
+    <color name="fr_glass_edge">#40FFFFFF</color>
+</resources>

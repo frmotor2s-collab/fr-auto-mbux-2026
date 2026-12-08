@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fr_background"
+    android:orientation="vertical"
+    android:padding="@dimen/screen_padding">
+
+    <include
+        android:id="@+id/header"
+        layout="@layout/layout_screen_header" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="@dimen/panel_gap"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            style="@style/FrText.Caption"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_section_system"
+            android:textColor="@color/fr_gold" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/panel_gap"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/setWifi"
+                style="@style/FrButton.Tall"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:drawableStart="@drawable/ic_wifi"
+                android:text="@string/settings_wifi" />
+
+            <Space
+                android:layout_width="@dimen/panel_gap"
+                android:layout_height="0dp" />
+
+            <TextView
+                android:id="@+id/setBluetooth"
+                style="@style/FrButton.Tall"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:drawableStart="@drawable/ic_bluetooth"
+                android:text="@string/settings_bluetooth" />
+
+            <Space
+                android:layout_width="@dimen/panel_gap"
+                android:layout_height="0dp" />
+
+            <TextView
+                android:id="@+id/setDisplay"
+                style="@style/FrButton.Tall"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:drawableStart="@drawable/ic_theme"
+                android:text="@string/settings_display" />
+
+            <Space
+                android:layout_width="@dimen/panel_gap"
+                android:layout_height="0dp" />
+
+            <TextView
+                android:id="@+id/setSound"
+                style="@style/FrButton.Tall"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:drawableStart="@drawable/ic_volume"
+                android:text="@string/settings_sound" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/panel_gap"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/setDateTime"
+                style="@style/FrButton.Tall"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:drawableStart="@drawable/ic_clock"
+                android:text="@string/settings_date_time" />
+
+            <Space
+                android:layout_width="@dimen/panel_gap"
+                android:layout_height="0dp" />
+
+            <TextView
+                android:id="@+id/setApps"
+                style="@style/FrButton.Tall"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:drawableStart="@drawable/ic_apps"
+                android:text="@string/settings_apps" />
+
+            <Space
+                android:layout_width="@dimen/panel_gap"
+                android:layout_height="0dp" />
+
+            <TextView
+                android:id="@+id/setLauncher"
+                style="@style/FrButton.Tall"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:drawableStart="@drawable/ic_home"
+                android:text="@string/settings_default_launcher" />
+
+            <Space
+                android:layout_width="@dimen/panel_gap"
+                android:layout_height="0dp" />
+
+            <TextView
+                android:id="@+id/setAll"
+                style="@style/FrButton.Tall"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:drawableStart="@drawable/ic_settings"
+                android:text="@string/settings_all" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="14dp"
+            android:background="@drawable/gold_divider" />
+
+        <TextView
+            style="@style/FrText.Caption"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_section_theme"
+            android:textColor="@color/fr_gold" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/panel_gap"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/themeAuto"
+                style="@style/FrButton.Tall"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:drawableStart="@drawable/ic_clock"
+                android:text="@string/theme_auto_time" />
+
+            <Space
+                android:layout_width="@dimen/panel_gap"
+                android:layout_height="0dp" />
+
+            <TextView
+                android:id="@+id/themeSystem"
+                style="@style/FrButton.Tall"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:drawableStart="@drawable/ic_settings"
+                android:text="@string/theme_system" />
+
+            <Space
+                android:layout_width="@dimen/panel_gap"
+                android:layout_height="0dp" />
+
+            <TextView
+                android:id="@+id/themeDay"
+                style="@style/FrButton.Tall"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:drawableStart="@drawable/ic_theme"
+                android:text="@string/theme_day" />
+
+            <Space
+                android:layout_width="@dimen/panel_gap"
+                android:layout_height="0dp" />
+
+            <TextView
+                android:id="@+id/themeNight"
+                style="@style/FrButton.Tall"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:drawableStart="@drawable/ic_theme"
+                android:text="@string/theme_night" />
+        </LinearLayout>
+
+        <TextView
+            style="@style/FrText.Caption"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="@string/settings_section_wallpaper"
+            android:textColor="@color/fr_gold" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/panel_gap"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/wallpaperDefault"
+                style="@style/FrButton.Tall"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:drawableStart="@drawable/ic_image"
+                android:text="@string/wallpaper_default" />
+
+            <Space
+                android:layout_width="@dimen/panel_gap"
+                android:layout_height="0dp" />
+
+            <TextView
+                android:id="@+id/wallpaperChoose"
+                style="@style/FrButton.Tall"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:drawableStart="@drawable/ic_add"
+                android:text="@string/wallpaper_choose" />
+
+            <Space
+                android:layout_width="@dimen/panel_gap"
+                android:layout_height="0dp" />
+
+            <TextView
+                android:id="@+id/wallpaperNone"
+                style="@style/FrButton.Tall"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:drawableStart="@drawable/ic_clear"
+                android:text="@string/wallpaper_none" />
+        </LinearLayout>
+    </LinearLayout>
+    </ScrollView>
+</LinearLayout>

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Music interface placeholder: now-playing area + transport controls. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fr_background"
+    android:orientation="vertical"
+    android:padding="@dimen/screen_padding">
+
+    <include
+        android:id="@+id/header"
+        layout="@layout/layout_screen_header" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="@dimen/panel_gap"
+        android:layout_weight="1"
+        android:background="@drawable/bg_panel"
+        android:baselineAligned="false"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="24dp">
+
+        <!-- Artwork placeholder -->
+        <ImageView
+            android:layout_width="200dp"
+            android:layout_height="200dp"
+            android:background="@drawable/bg_panel_accent"
+            android:importantForAccessibility="no"
+            android:padding="56dp"
+            android:src="@drawable/ic_music"
+            app:tint="@color/fr_gold" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="32dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/FrText.Caption"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/music_title"
+                android:textColor="@color/fr_gold" />
+
+            <TextView
+                style="@style/FrText.Title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/music_no_media" />
+
+            <TextView
+                style="@style/FrText.Body"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/music_hint"
+                android:textColor="@color/fr_text_secondary" />
+
+            <!-- Progress placeholder -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="2dp"
+                android:layout_marginTop="24dp"
+                android:layout_marginBottom="24dp"
+                android:background="@color/fr_stroke" />
+
+            <include
+                android:id="@+id/musicControls"
+                layout="@layout/layout_music_controls" />
+
+            <TextView
+                android:id="@+id/openPlayer"
+                style="@style/FrButton"
+                android:layout_width="match_parent"
+                android:layout_marginTop="@dimen/panel_gap"
+                android:drawableStart="@drawable/ic_music"
+                android:text="@string/music_open_player" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

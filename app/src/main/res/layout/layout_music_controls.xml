@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Transport controls. Sends standard media keys to whichever player is active. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal">
+
+    <ImageButton
+        android:id="@+id/previous"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/touch_min"
+        android:layout_weight="1"
+        android:background="@drawable/bg_button"
+        android:contentDescription="@string/music_previous"
+        android:src="@drawable/ic_skip_previous"
+        android:tint="@color/fr_silver" />
+
+    <Space
+        android:layout_width="@dimen/panel_gap"
+        android:layout_height="0dp" />
+
+    <ImageButton
+        android:id="@+id/playPause"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/touch_min"
+        android:layout_weight="1.3"
+        android:background="@drawable/bg_button"
+        android:contentDescription="@string/music_play_pause"
+        android:src="@drawable/ic_play_pause"
+        android:tint="@color/fr_gold" />
+
+    <Space
+        android:layout_width="@dimen/panel_gap"
+        android:layout_height="0dp" />
+
+    <ImageButton
+        android:id="@+id/next"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/touch_min"
+        android:layout_weight="1"
+        android:background="@drawable/bg_button"
+        android:contentDescription="@string/music_next"
+        android:src="@drawable/ic_skip_next"
+        android:tint="@color/fr_silver" />
+</LinearLayout>
