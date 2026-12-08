@@ -4,7 +4,9 @@ import android.content.ComponentName
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
+import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
+import android.graphics.drawable.InsetDrawable
 import android.view.View
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.GridLayoutManager
@@ -16,6 +18,7 @@ import com.android.resources.ScreenOrientation
 import com.frauto.launcher.R
 import com.frauto.launcher.apps.AppEntry
 import com.frauto.launcher.apps.AppGridAdapter
+import com.frauto.launcher.apps.IconStyler
 import com.frauto.launcher.databinding.ActivityAppDrawerBinding
 import com.frauto.launcher.databinding.ActivityHomeBinding
 import com.frauto.launcher.databinding.ActivitySettingsShortcutsBinding
@@ -72,19 +75,42 @@ abstract class LauncherScreenshotBase(nightMode: NightMode) {
         val adapter = AppGridAdapter(onClick = {}, onLongClick = {})
         binding.appGrid.layoutManager = GridLayoutManager(context, 6)
         binding.appGrid.adapter = adapter
-        adapter.submitList(SAMPLE_APPS.mapIndexed { i, (label, color) ->
+        val styler = IconStyler(context.resources, context.resources.getDimensionPixelSize(R.dimen.app_icon))
+        adapter.submitList(SAMPLE_APPS.mapIndexed { i, app ->
             AppEntry(
-                label = label,
+                label = app.label,
                 component = ComponentName("sample.app$i", "Main"),
-                icon = GradientDrawable().apply {
-                    shape = GradientDrawable.OVAL
-                    setColor(color)
-                },
+                icon = sampleIcon(styler, app),
             )
         })
         binding.status.visibility = View.GONE
         return binding.root
     }
+
+    /**
+     * Stand-ins for real app icons, run through the real [IconStyler]: layered (adaptive)
+     * icons, plus a few legacy flat ones. Layoutlib cannot construct AdaptiveIconDrawable
+     * (no system icon mask), so the layers go straight to [IconStyler.styleLayers], which
+     * is exactly what [IconStyler.style] does for an adaptive icon on a device.
+     */
+    private fun sampleIcon(styler: IconStyler, app: SampleApp): Drawable {
+        val context = paparazzi.context
+        if (app.glyph == null) {
+            return styler.style(GradientDrawable().apply { shape = GradientDrawable.OVAL; setColor(app.color) })
+        }
+        val glyph = ContextCompat.getDrawable(context, app.glyph)!!.mutate().apply { setTint(Color.WHITE) }
+        val background = GradientDrawable(
+            GradientDrawable.Orientation.TL_BR,
+            intArrayOf(lighten(app.color), app.color),
+        )
+        return styler.styleLayers(background, InsetDrawable(glyph, 0.34f))
+    }
+
+    private fun lighten(color: Int): Int = Color.rgb(
+        (Color.red(color) + 60).coerceAtMost(255),
+        (Color.green(color) + 60).coerceAtMost(255),
+        (Color.blue(color) + 60).coerceAtMost(255),
+    )
 
     protected fun settings(): View {
         val context = paparazzi.context
@@ -106,23 +132,27 @@ abstract class LauncherScreenshotBase(nightMode: NightMode) {
             softButtons = false,
         )
 
+        data class SampleApp(val label: String, val color: Int, val glyph: Int?)
+
+        private fun app(label: String, hex: String, glyph: Int?) = SampleApp(label, Color.parseColor(hex), glyph)
+
         private val SAMPLE_APPS = listOf(
-            "Maps" to Color.parseColor("#3D7A5C"),
-            "Music" to Color.parseColor("#9C3D4E"),
-            "Radio" to Color.parseColor("#B07A3C"),
-            "Phone" to Color.parseColor("#3C6E9C"),
-            "Camera" to Color.parseColor("#5A5F6A"),
-            "Chrome" to Color.parseColor("#4F7FBF"),
-            "Files" to Color.parseColor("#7A6A3D"),
-            "Gallery" to Color.parseColor("#6A4F9C"),
-            "Podcasts" to Color.parseColor("#8E5A9C"),
-            "Settings" to Color.parseColor("#6F737A"),
-            "Weather" to Color.parseColor("#3C8E9C"),
-            "YouTube Music" to Color.parseColor("#B03C3C"),
-            "Bluetooth Audio" to Color.parseColor("#3C5A9C"),
-            "Dashcam" to Color.parseColor("#4A4E57"),
-            "Equalizer" to Color.parseColor("#9C7A3C"),
-            "Tyre Pressure" to Color.parseColor("#3C9C6E"),
+            app("Maps", "#2E7D5B", R.drawable.ic_navigation),
+            app("Music", "#B0344B", R.drawable.ic_music),
+            app("Radio", "#B9772E", R.drawable.ic_radio),
+            app("Bluetooth Audio", "#2F5FA8", R.drawable.ic_bluetooth),
+            app("Weather", "#2B8A9C", R.drawable.ic_theme),
+            app("Clock", "#4A4E57", R.drawable.ic_clock),
+            app("Files", "#7A6A3D", null),
+            app("Gallery", "#6A4F9C", R.drawable.ic_apps),
+            app("Equalizer", "#8E5A9C", R.drawable.ic_settings),
+            app("Settings", "#5E636D", R.drawable.ic_settings),
+            app("Wi-Fi Hotspot", "#3C6E9C", R.drawable.ic_wifi),
+            app("Volume", "#9C3D4E", R.drawable.ic_volume),
+            app("Parking Finder", "#3C9C6E", R.drawable.ic_place),
+            app("Dashcam", "#3A3D44", null),
+            app("Home Assistant", "#C9A86A", R.drawable.ic_home),
+            app("Tyre Pressure", "#3D7A5C", null),
         )
     }
 }

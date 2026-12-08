@@ -21,7 +21,7 @@ root, and requests no runtime permissions. Uninstall it, or pick another launche
 |---|---|
 | Home dashboard | Brand bar, large clock + date panel, navigation panel, media panel, 7-button dock |
 | Radio | Dock button opens the head unit's FM/AM radio app: tries common head-unit radio packages, then any app named like "Radio"/"FM"/"Tuner" |
-| App launcher | Grid of all launchable apps; pill search bar with modern magnifier icon and clear button; long-press opens app info |
+| App launcher | Grid of all launchable apps with modern icons (every icon in one squircle shape: adaptive icons full-bleed, legacy icons on a graphite tile, soft highlight); pill search bar with modern magnifier icon and clear button; long-press opens app info |
 | Clock & date | `TextClock` views (follow the system 12/24h setting), time-of-day greeting |
 | Settings shortcuts | Wi-Fi, Bluetooth, Display, Sound, Date & time, Apps, Default launcher, All settings |
 | Navigation shortcuts | Open Maps, and nearby Fuel / Parking / Food / EV charging / Hotels via `geo:` intents (works with any installed maps app) |
@@ -52,7 +52,7 @@ app/src/main/
 ├── java/com/frauto/launcher/
 │   ├── LauncherApplication.kt     applies saved theme at startup
 │   ├── home/HomeActivity.kt       dashboard + dock
-│   ├── apps/                      AppDrawerActivity, AppRepository, AppGridAdapter, AppEntry
+│   ├── apps/                      AppDrawerActivity, AppRepository, AppGridAdapter, AppEntry, IconStyler
 │   ├── settings/                  SettingsShortcutsActivity (system shortcuts + theme picker)
 │   ├── navigation/                NavigationActivity, NavigationShortcuts (geo: intents)
 │   ├── music/                     MusicActivity, MediaControls (media keys)

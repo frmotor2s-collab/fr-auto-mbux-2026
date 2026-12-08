@@ -10,7 +10,7 @@
     <dimen name="dock_height">88dp</dimen>
     <dimen name="dock_icon">34dp</dimen>
     <dimen name="tile_icon">40dp</dimen>
-    <dimen name="app_icon">64dp</dimen>
+    <dimen name="app_icon">72dp</dimen>
 
     <dimen name="text_clock_large">88sp</dimen>
     <dimen name="text_title">26sp</dimen>

@@ -1,13 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Modern grid cell: large uniform icon, label below, no box (ripple on touch). -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_margin="6dp"
-    android:background="@drawable/bg_button"
+    android:layout_margin="4dp"
+    android:background="@drawable/bg_dock_button"
     android:gravity="center"
-    android:minHeight="128dp"
+    android:minHeight="132dp"
     android:orientation="vertical"
-    android:padding="12dp">
+    android:paddingTop="14dp"
+    android:paddingBottom="10dp"
+    android:paddingStart="8dp"
+    android:paddingEnd="8dp">
 
     <ImageView
         android:id="@+id/icon"
@@ -20,9 +24,10 @@
         style="@style/FrText"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="10dp"
         android:ellipsize="end"
         android:gravity="center"
         android:maxLines="1"
+        android:textColor="@color/fr_text_primary"
         android:textSize="@dimen/text_label" />
 </LinearLayout>

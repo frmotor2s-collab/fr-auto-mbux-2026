@@ -7,9 +7,15 @@ import android.content.pm.PackageManager
 import android.content.pm.ResolveInfo
 import android.os.Build
 import androidx.annotation.WorkerThread
+import com.frauto.launcher.R
 
 /** Lists launchable apps. Visible on Android 11+ thanks to the `<queries>` manifest entry. */
 class AppRepository(private val context: Context) {
+
+    private val styler = IconStyler(
+        context.resources,
+        context.resources.getDimensionPixelSize(R.dimen.app_icon),
+    )
 
     @WorkerThread
     fun loadLaunchableApps(): List<AppEntry> {
@@ -29,7 +35,7 @@ class AppRepository(private val context: Context) {
                 AppEntry(
                     label = info.loadLabel(pm).toString(),
                     component = ComponentName(info.activityInfo.packageName, info.activityInfo.name),
-                    icon = info.loadIcon(pm),
+                    icon = styler.style(info.loadIcon(pm)),
                 )
             }
             .distinctBy { it.component }
