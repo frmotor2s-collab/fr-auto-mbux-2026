@@ -3,7 +3,7 @@
   Home dashboard, landscape 7-inch (≈1024x600dp).
   [ brand bar ........................................ date · time ]
   [ clock panel ][ navigation panel (featured) ][ media panel     ]
-  [ dock: Home · Navigation · Music · Apps · Settings · Day/Night ]
+  [ dock: Home · Navigation · Music · Radio · Apps · Settings · Day/Night ]
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -313,6 +313,26 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
                 android:text="@string/dock_music" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/dockRadio"
+            style="@style/FrDockButton"
+            android:contentDescription="@string/dock_radio">
+
+            <ImageView
+                android:layout_width="@dimen/dock_icon"
+                android:layout_height="@dimen/dock_icon"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_radio"
+                app:tint="@color/fr_silver" />
+
+            <TextView
+                style="@style/FrText.Caption"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="@string/dock_radio" />
         </LinearLayout>
 
         <LinearLayout

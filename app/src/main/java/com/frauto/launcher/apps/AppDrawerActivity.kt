@@ -34,7 +34,12 @@ class AppDrawerActivity : AppCompatActivity() {
         binding.header.bind(this, R.string.apps_title)
         binding.appGrid.layoutManager = GridLayoutManager(this, spanCount())
         binding.appGrid.adapter = adapter
-        binding.search.doAfterTextChanged { showFiltered(it?.toString().orEmpty()) }
+        binding.search.doAfterTextChanged {
+            val query = it?.toString().orEmpty()
+            binding.searchClear.isVisible = query.isNotEmpty()
+            showFiltered(query)
+        }
+        binding.searchClear.setOnClickListener { binding.search.text?.clear() }
 
         loadApps()
     }

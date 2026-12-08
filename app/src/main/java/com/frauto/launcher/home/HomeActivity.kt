@@ -15,6 +15,7 @@ import com.frauto.launcher.music.MediaControls
 import com.frauto.launcher.music.MusicActivity
 import com.frauto.launcher.navigation.NavigationActivity
 import com.frauto.launcher.navigation.NavigationShortcuts
+import com.frauto.launcher.radio.RadioLauncher
 import com.frauto.launcher.settings.SettingsShortcutsActivity
 import com.frauto.launcher.theme.ThemeManager
 import com.frauto.launcher.theme.ThemeMode
@@ -57,6 +58,7 @@ class HomeActivity : AppCompatActivity() {
         binding.dockHome.setOnClickListener { /* already home */ }
         binding.dockNavigation.setOnClickListener { open(NavigationActivity::class.java) }
         binding.dockMusic.setOnClickListener { open(MusicActivity::class.java) }
+        binding.dockRadio.setOnClickListener { RadioLauncher.open(this) }
         binding.dockApps.setOnClickListener { open(AppDrawerActivity::class.java) }
         binding.dockSettings.setOnClickListener { open(SettingsShortcutsActivity::class.java) }
         binding.dockTheme.setOnClickListener { themeManager.toggle(this) }
