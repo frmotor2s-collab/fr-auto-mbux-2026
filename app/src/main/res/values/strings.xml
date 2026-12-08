@@ -21,7 +21,7 @@
     <string name="nav_fuel">Fuel</string>
     <string name="nav_parking">Parking</string>
     <string name="nav_food">Food</string>
-    <string name="nav_charging">EV Charging</string>
+    <string name="nav_charging">Charging</string>
     <string name="nav_hotel">Hotels</string>
     <string name="nav_query_fuel">gas station</string>
     <string name="nav_query_parking">parking</string>
@@ -31,7 +31,7 @@
 
     <string name="music_title">Media</string>
     <string name="music_no_media">No media playing</string>
-    <string name="music_hint">Start playback in any music app</string>
+    <string name="music_hint">Play music from any app</string>
     <string name="music_previous">Previous</string>
     <string name="music_play_pause">Play / Pause</string>
     <string name="music_next">Next</string>

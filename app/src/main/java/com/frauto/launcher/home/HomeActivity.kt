@@ -52,6 +52,7 @@ class HomeActivity : AppCompatActivity() {
 
         MediaControls.bind(binding.musicControls, this)
         binding.musicInfo.setOnClickListener { open(MusicActivity::class.java) }
+        binding.openPlayer.setOnClickListener { MediaControls.openPlayer(this) }
 
         binding.dockHome.setOnClickListener { /* already home */ }
         binding.dockNavigation.setOnClickListener { open(NavigationActivity::class.java) }

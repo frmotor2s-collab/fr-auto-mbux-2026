@@ -27,6 +27,22 @@ root, and requests no runtime permissions. Uninstall it, or pick another launche
 | Music (placeholder) | Previous / Play-Pause / Next send standard media keys to the active player; "Open music player" button. Now-playing metadata is a later milestone |
 | Day/night themes | Auto (by time, 19:00–07:00 night), System, Day, Night; dock toggle and Settings selector |
 
+## Screenshots
+
+Rendered at 1024×600 (160dpi, landscape) from the real layouts and themes using Paparazzi
+(Android's layoutlib, the Android Studio preview renderer), not a device or emulator.
+Sample apps in the launcher grid are placeholders.
+
+| Day | Night |
+|---|---|
+| ![Home, day](docs/screenshots/homeDay.png) | ![Home, night](docs/screenshots/homeNight.png) |
+| ![App launcher, day](docs/screenshots/appLauncherDay.png) | ![App launcher, night](docs/screenshots/appLauncherNight.png) |
+| ![Settings, day](docs/screenshots/settingsDay.png) | ![Settings, night](docs/screenshots/settingsNight.png) |
+
+Regenerate with `ANDROID_HOME=<sdk> ./gradlew :app:recordPaparazziDebug`
+(full-size copies land in `app/build/screenshots-1024x600/`); check for visual
+regressions with `./gradlew :app:verifyPaparazziDebug`.
+
 ## Project layout
 
 ```

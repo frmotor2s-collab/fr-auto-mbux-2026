@@ -106,8 +106,8 @@
                 style="@style/FrText.Body"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:format12Hour="EEEE, d MMMM yyyy"
-                android:format24Hour="EEEE, d MMMM yyyy"
+                android:format12Hour="EEEE, d MMMM"
+                android:format24Hour="EEEE, d MMMM"
                 android:textColor="@color/fr_silver" />
         </LinearLayout>
 
@@ -145,7 +145,7 @@
 
             <TextView
                 android:id="@+id/openMaps"
-                style="@style/FrButton"
+                style="@style/FrButton.Tall"
                 android:layout_width="match_parent"
                 android:layout_marginBottom="@dimen/panel_gap"
                 android:drawableStart="@drawable/ic_navigation"
@@ -180,8 +180,8 @@
             <LinearLayout
                 android:id="@+id/musicInfo"
                 android:layout_width="match_parent"
-                android:layout_height="0dp"
-                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
                 android:background="?attr/selectableItemBackground"
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
@@ -219,6 +219,26 @@
                         android:textSize="@dimen/text_caption" />
                 </LinearLayout>
             </LinearLayout>
+
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <!-- Progress placeholder -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="2dp"
+                android:layout_marginBottom="16dp"
+                android:background="@color/fr_stroke" />
+
+            <TextView
+                android:id="@+id/openPlayer"
+                style="@style/FrButton"
+                android:layout_width="match_parent"
+                android:layout_marginBottom="@dimen/panel_gap"
+                android:drawableStart="@drawable/ic_music"
+                android:text="@string/music_open_player" />
 
             <include
                 android:id="@+id/musicControls"
