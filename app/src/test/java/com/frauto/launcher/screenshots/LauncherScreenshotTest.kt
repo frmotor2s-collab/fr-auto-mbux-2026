@@ -61,8 +61,21 @@ abstract class LauncherScreenshotBase(nightMode: NightMode) {
         File(dir, "$name.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
 
-    protected fun home(): View {
+    protected fun home(photoWallpaper: Boolean = false): View {
         val binding = ActivityHomeBinding.inflate(paparazzi.layoutInflater)
+        if (photoWallpaper) {
+            // Stand-in for a bright user photo (sunset sky): the hardest case for readability.
+            binding.wallpaper.setImageDrawable(
+                GradientDrawable(
+                    GradientDrawable.Orientation.TL_BR,
+                    intArrayOf(
+                        Color.parseColor("#FF5B8DD6"),
+                        Color.parseColor("#FFF2B36B"),
+                        Color.parseColor("#FFE8735A"),
+                    ),
+                )
+            )
+        }
         binding.greeting.setText(R.string.greeting_afternoon)
         binding.themeModeLabel.setText(R.string.theme_auto_time)
         return binding.root
@@ -118,6 +131,8 @@ abstract class LauncherScreenshotBase(nightMode: NightMode) {
         binding.header.title.setText(R.string.settings_title)
         binding.themeAuto.setTextColor(ContextCompat.getColor(context, R.color.fr_gold))
         binding.themeAuto.isSelected = true
+        binding.wallpaperDefault.setTextColor(ContextCompat.getColor(context, R.color.fr_gold))
+        binding.wallpaperDefault.isSelected = true
         return binding.root
     }
 
@@ -159,12 +174,14 @@ abstract class LauncherScreenshotBase(nightMode: NightMode) {
 
 class LauncherDayScreenshotTest : LauncherScreenshotBase(NightMode.NOTNIGHT) {
     @Test fun homeDay() = snapshotFullRes(home(), "homeDay")
+    @Test fun homePhotoWallpaperDay() = snapshotFullRes(home(photoWallpaper = true), "homePhotoWallpaperDay")
     @Test fun appLauncherDay() = snapshotFullRes(appDrawer(), "appLauncherDay")
     @Test fun settingsDay() = snapshotFullRes(settings(), "settingsDay")
 }
 
 class LauncherNightScreenshotTest : LauncherScreenshotBase(NightMode.NIGHT) {
     @Test fun homeNight() = snapshotFullRes(home(), "homeNight")
+    @Test fun homePhotoWallpaperNight() = snapshotFullRes(home(photoWallpaper = true), "homePhotoWallpaperNight")
     @Test fun appLauncherNight() = snapshotFullRes(appDrawer(), "appLauncherNight")
     @Test fun settingsNight() = snapshotFullRes(settings(), "settingsNight")
 }

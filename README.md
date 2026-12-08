@@ -19,7 +19,8 @@ root, and requests no runtime permissions. Uninstall it, or pick another launche
 
 | Area | What it does |
 |---|---|
-| Home dashboard | Brand bar, large clock + date panel, navigation panel, media panel, 7-button dock |
+| Home dashboard | Brand bar, clock + date floating on the wallpaper, glass navigation and media panels, 7-button glass dock |
+| Wallpaper | Built-in FR AUTO artwork, your own image (Settings → Choose image, no storage permission), or none. A dark fade (stronger at night) keeps everything readable; large photos are downscaled to save memory |
 | Radio | Dock button opens the head unit's FM/AM radio app: tries common head-unit radio packages, then any app named like "Radio"/"FM"/"Tuner" |
 | App launcher | Grid of all launchable apps with modern icons (every icon in one squircle shape: adaptive icons full-bleed, legacy icons on a graphite tile, soft highlight); pill search bar with modern magnifier icon and clear button; long-press opens app info |
 | Clock & date | `TextClock` views (follow the system 12/24h setting), time-of-day greeting |
@@ -37,6 +38,7 @@ Sample apps in the launcher grid are placeholders.
 | Day | Night |
 |---|---|
 | ![Home, day](docs/screenshots/homeDay.png) | ![Home, night](docs/screenshots/homeNight.png) |
+| ![Home with photo wallpaper, day](docs/screenshots/homePhotoWallpaperDay.png) | ![Home with photo wallpaper, night](docs/screenshots/homePhotoWallpaperNight.png) |
 | ![App launcher, day](docs/screenshots/appLauncherDay.png) | ![App launcher, night](docs/screenshots/appLauncherNight.png) |
 | ![Settings, day](docs/screenshots/settingsDay.png) | ![Settings, night](docs/screenshots/settingsNight.png) |
 
@@ -57,6 +59,7 @@ app/src/main/
 │   ├── navigation/                NavigationActivity, NavigationShortcuts (geo: intents)
 │   ├── music/                     MusicActivity, MediaControls (media keys)
 │   ├── radio/                     RadioLauncher (finds the head unit's radio app)
+│   ├── wallpaper/                 WallpaperStore, WallpaperLoader (custom image decoding)
 │   ├── theme/                     ThemeMode, ThemeManager, DayNightSchedule
 │   └── util/                      launchSafely(), shared screen header
 └── res/

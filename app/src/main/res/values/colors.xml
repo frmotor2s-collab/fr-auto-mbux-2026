@@ -14,4 +14,12 @@
     <color name="fr_text_primary">#FFFFFFFF</color>
     <color name="fr_text_secondary">#FFC4C8CE</color>
     <color name="fr_ripple">#33E2C48E</color>
+
+    <!-- Wallpaper fade + glass panels (day: lighter fade) -->
+    <color name="fr_fade_edge">#B3101216</color>
+    <color name="fr_fade_mid">#59101216</color>
+    <color name="fr_fade_bottom">#D9101216</color>
+    <color name="fr_glass_top">#B33E434B</color>
+    <color name="fr_glass_bottom">#A62A2E35</color>
+    <color name="fr_glass_edge">#40FFFFFF</color>
 </resources>

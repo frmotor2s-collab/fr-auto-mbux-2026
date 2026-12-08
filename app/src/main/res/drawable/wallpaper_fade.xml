@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fade over the wallpaper: darker at top (status), lighter in the middle, darkest at the dock. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="270"
+                android:startColor="@color/fr_fade_edge"
+                android:centerColor="@color/fr_fade_mid"
+                android:endColor="@color/fr_fade_bottom" />
+        </shape>
+    </item>
+    <!-- Soft left vignette behind the clock for readability. -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="0"
+                android:startColor="@color/fr_fade_mid"
+                android:centerColor="#00000000"
+                android:endColor="#00000000" />
+        </shape>
+    </item>
+</layer-list>

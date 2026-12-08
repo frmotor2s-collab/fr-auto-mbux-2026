@@ -4,10 +4,14 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.graphics.Bitmap
+import android.net.Uri
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import androidx.core.view.isVisible
 import com.frauto.launcher.R
 import com.frauto.launcher.apps.AppDrawerActivity
 import com.frauto.launcher.databinding.ActivityHomeBinding
@@ -19,7 +23,12 @@ import com.frauto.launcher.radio.RadioLauncher
 import com.frauto.launcher.settings.SettingsShortcutsActivity
 import com.frauto.launcher.theme.ThemeManager
 import com.frauto.launcher.theme.ThemeMode
+import com.frauto.launcher.wallpaper.WallpaperLoader
+import com.frauto.launcher.wallpaper.WallpaperMode
+import com.frauto.launcher.wallpaper.WallpaperStore
 import java.util.Calendar
+import java.util.concurrent.ExecutorService
+import java.util.concurrent.Executors
 
 /**
  * The HOME screen: clock & date, navigation, media and a dock of large shortcuts.
@@ -28,6 +37,11 @@ class HomeActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityHomeBinding
     private lateinit var themeManager: ThemeManager
+    private lateinit var wallpaperStore: WallpaperStore
+    private val wallpaperExecutor: ExecutorService = Executors.newSingleThreadExecutor()
+
+    /** The custom image currently shown, so it is not decoded again on every resume. */
+    private var shownCustomUri: Uri? = null
 
     /** Fires every minute: refresh the greeting and re-check the automatic day/night switch. */
     private val minuteTicker = object : BroadcastReceiver() {
@@ -42,6 +56,7 @@ class HomeActivity : AppCompatActivity() {
         binding = ActivityHomeBinding.inflate(layoutInflater)
         setContentView(binding.root)
         themeManager = ThemeManager(this)
+        wallpaperStore = WallpaperStore(this)
 
         // A launcher is the bottom of the stack: Back should do nothing here.
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
@@ -69,6 +84,7 @@ class HomeActivity : AppCompatActivity() {
         themeManager.apply()
         updateGreeting()
         updateThemeLabel()
+        applyWallpaper()
         ContextCompat.registerReceiver(
             this,
             minuteTicker,
@@ -77,9 +93,56 @@ class HomeActivity : AppCompatActivity() {
         )
     }
 
+    override fun onDestroy() {
+        wallpaperExecutor.shutdownNow()
+        super.onDestroy()
+    }
+
     override fun onPause() {
         unregisterReceiver(minuteTicker)
         super.onPause()
+    }
+
+    private fun applyWallpaper() {
+        when (wallpaperStore.mode) {
+            WallpaperMode.NONE -> {
+                shownCustomUri = null
+                binding.wallpaper.setImageDrawable(null)
+                binding.wallpaper.isVisible = false
+                binding.wallpaperFade.isVisible = false
+            }
+            WallpaperMode.DEFAULT -> showDefaultWallpaper()
+            WallpaperMode.CUSTOM -> {
+                val uri = wallpaperStore.customUri ?: return showDefaultWallpaper()
+                if (uri == shownCustomUri) return
+                val metrics = resources.displayMetrics
+                wallpaperExecutor.execute {
+                    val bitmap = WallpaperLoader.load(contentResolver, uri, metrics.widthPixels, metrics.heightPixels)
+                    runOnUiThread { if (!isDestroyed) showCustomWallpaper(uri, bitmap) }
+                }
+            }
+        }
+    }
+
+    private fun showDefaultWallpaper() {
+        shownCustomUri = null
+        binding.wallpaper.setImageResource(R.drawable.wallpaper_default)
+        binding.wallpaper.isVisible = true
+        binding.wallpaperFade.isVisible = true
+    }
+
+    private fun showCustomWallpaper(uri: Uri, bitmap: Bitmap?) {
+        if (bitmap == null) {
+            // Image deleted or permission lost: fall back to the built-in wallpaper.
+            Toast.makeText(this, R.string.wallpaper_load_failed, Toast.LENGTH_SHORT).show()
+            wallpaperStore.mode = WallpaperMode.DEFAULT
+            showDefaultWallpaper()
+            return
+        }
+        shownCustomUri = uri
+        binding.wallpaper.setImageBitmap(bitmap)
+        binding.wallpaper.isVisible = true
+        binding.wallpaperFade.isVisible = true
     }
 
     private fun open(target: Class<*>) {

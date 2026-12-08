@@ -134,8 +134,8 @@
         <View
             android:layout_width="match_parent"
             android:layout_height="1dp"
-            android:layout_marginTop="28dp"
-            android:layout_marginBottom="20dp"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="14dp"
             android:background="@drawable/gold_divider" />
 
         <TextView
@@ -194,6 +194,53 @@
                 android:layout_weight="1"
                 android:drawableStart="@drawable/ic_theme"
                 android:text="@string/theme_night" />
+        </LinearLayout>
+
+        <TextView
+            style="@style/FrText.Caption"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="@string/settings_section_wallpaper"
+            android:textColor="@color/fr_gold" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/panel_gap"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/wallpaperDefault"
+                style="@style/FrButton.Tall"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:drawableStart="@drawable/ic_image"
+                android:text="@string/wallpaper_default" />
+
+            <Space
+                android:layout_width="@dimen/panel_gap"
+                android:layout_height="0dp" />
+
+            <TextView
+                android:id="@+id/wallpaperChoose"
+                style="@style/FrButton.Tall"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:drawableStart="@drawable/ic_add"
+                android:text="@string/wallpaper_choose" />
+
+            <Space
+                android:layout_width="@dimen/panel_gap"
+                android:layout_height="0dp" />
+
+            <TextView
+                android:id="@+id/wallpaperNone"
+                style="@style/FrButton.Tall"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:drawableStart="@drawable/ic_clear"
+                android:text="@string/wallpaper_none" />
         </LinearLayout>
     </LinearLayout>
     </ScrollView>
